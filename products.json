@@ -1162,5 +1162,18 @@
     "gallery": [],
     "createdAt": 1792010046315,
     "status": "publicado"
+  },
+  {
+    "id": "1795297076688",
+    "title": "Omega 3/6/9 - 90 Capsules ",
+    "price": 18.99,
+    "description": "Serving: 1 cap. Servings per container: 90 Packaging: 90 caps. Ingredients of Omega 3-6-9 Triple: fish oil, flaxseed oil, sunflower oil, gelatin (shell ingredient) glycerin - humectant, water.",
+    "department": "supplements",
+    "category": "Omega 3",
+    "stock": 10,
+    "image": "https://res.cloudinary.com/dz2cdndjf/image/upload/v1795297077/hs-products/1795297076688/1795297076688_1795297077051_e99b956f53_IMG_3164.jpg",
+    "gallery": [],
+    "createdAt": 1795297078383,
+    "status": "publicado"
   }
 ]
