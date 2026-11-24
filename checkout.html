@@ -15,6 +15,7 @@
 <title>Checkout | HS Nutrition</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bank-transfer.css">
 <style>
 :root { --orange:#ff3c00; --white:#ffffff; --bg:#f5f6fa; --text:#222; }
 *{ box-sizing:border-box; margin:0; padding:0; font-family:'Poppins',sans-serif; }
@@ -117,16 +118,62 @@ footer{ margin-top:16px; color:#666; font-size:13px; }
     <div class="row total"><span>Total</span><span id="totalAmount">€ 0.00</span></div>
   </div>
 
+  <fieldset class="payment-methods" id="paymentMethods">
+    <legend>How would you like to pay?</legend>
+    <label class="payment-method-option">
+      <input type="radio" name="paymentMethod" value="paypal" checked>
+      <span><strong>Pay with PayPal</strong><small>Pay securely with PayPal or card.</small></span>
+    </label>
+    <label class="payment-method-option">
+      <input type="radio" name="paymentMethod" value="bank">
+      <span><strong>Place an order</strong><small>Pay by bank transfer after placing your order.</small></span>
+    </label>
+  </fieldset>
+
   <div id="paypal-section">
     <div id="paypal-button-paypal"></div>
     <div id="paypal-button-card"></div>
     <div id="helperMsg" class="helper hidden">Add products to your cart to enable payment.</div>
   </div>
 
+  <section id="bank-section" class="bank-section hidden" aria-labelledby="bankHeading">
+    <div id="bankOrderFormPanel">
+      <p class="bank-eyebrow">BANK TRANSFER</p>
+      <h2 id="bankHeading">A few details for your order</h2>
+      <p class="bank-intro">Place your order to receive your payment details and unique order number.</p>
+      <form id="bankOrderForm">
+        <fieldset id="bankCustomerFields" class="bank-fields">
+          <div class="bank-field"><label for="bankName">Full name</label><input id="bankName" name="name" autocomplete="name" maxlength="120" required></div>
+          <div class="bank-field"><label for="bankEmail">Email address</label><input id="bankEmail" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+          <div class="bank-field"><label for="bankPhone">Phone number <span>(optional)</span></label><input id="bankPhone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+          <fieldset id="bankAddressFields" class="bank-address">
+            <legend>Delivery address</legend>
+            <div class="bank-field"><label for="bankAddress1">Address line 1</label><input id="bankAddress1" name="line1" autocomplete="address-line1" maxlength="160" required></div>
+            <div class="bank-field"><label for="bankAddress2">Address line 2 <span>(optional)</span></label><input id="bankAddress2" name="line2" autocomplete="address-line2" maxlength="160"></div>
+            <div class="bank-field-pair">
+              <div class="bank-field"><label for="bankCity">Town or city</label><input id="bankCity" name="city" autocomplete="address-level2" maxlength="100" required></div>
+              <div class="bank-field"><label for="bankRegion">County or region <span>(optional)</span></label><input id="bankRegion" name="region" autocomplete="address-level1" maxlength="100"></div>
+            </div>
+            <div class="bank-field-pair">
+              <div class="bank-field"><label for="bankPostalCode">Eircode / postal code</label><input id="bankPostalCode" name="postalCode" autocomplete="postal-code" maxlength="24" required></div>
+              <div class="bank-field"><label for="bankCountry">Country</label><input id="bankCountry" name="country" autocomplete="country-name" value="Ireland" maxlength="80" required></div>
+            </div>
+          </fieldset>
+        </fieldset>
+        <p id="bankReadiness" class="bank-readiness" role="status" aria-live="polite"></p>
+        <button type="submit" id="bankPlaceOrder" class="bank-primary">Place an order</button>
+        <p class="bank-form-note">Your order will be saved for manual payment confirmation.</p>
+      </form>
+    </div>
+    <div id="bankOrderDetails" class="hidden" tabindex="-1"></div>
+    <p id="bankMessage" class="bank-message" role="status" aria-live="polite" aria-atomic="true"></p>
+    <button id="bankRestoreRetry" class="bank-secondary hidden" type="button">Retry loading my order</button>
+  </section>
+
   <footer>© <span id="year"></span> HS Nutrition</footer>
 </div>
 
-<script src="https://www.paypal.com/sdk/js?client-id=AWxRBWcw1-yyUd5Ozct3UrhsF0ztYRedV2T8qx9gSTCChSreNBl5MoCo-rXPE9tZCpp0Rf6QenfdnfWS&currency=EUR&intent=capture&commit=true&locale=en_IE&components=buttons,funding-eligibility&enable-funding=card"></script>
+<script id="paypalSdk" async src="https://www.paypal.com/sdk/js?client-id=AWxRBWcw1-yyUd5Ozct3UrhsF0ztYRedV2T8qx9gSTCChSreNBl5MoCo-rXPE9tZCpp0Rf6QenfdnfWS&currency=EUR&intent=capture&commit=true&locale=en_IE&components=buttons,funding-eligibility&enable-funding=card"></script>
 <script>
 const CART_KEY='hs_cart';
 const COUPON_KEY='hs_checkout_coupon';
@@ -219,6 +266,11 @@ function hasUnappliedCode(){
   return normalizedCode(couponInput.value)!==appliedCouponCode;
 }
 function getPaymentIssue(state){
+  if(window.HSBankCheckout && !window.HSBankCheckout.isPayPalSelected()) return 'Bank transfer is selected.';
+  if(window.HSBankCheckout && window.HSBankCheckout.isLocked()) return 'Your bank transfer order is being processed.';
+  return getOrderIssue(state) || paymentError;
+}
+function getOrderIssue(state){
   if(paymentNeedsSupport) return 'Payment could not be confirmed. Contact HS Nutrition before attempting another payment.';
   if(checkoutBusy) return 'Complete or cancel your current PayPal checkout before making changes.';
   if(quoteStatus==='error') return quoteError || 'Your total could not be confirmed. Retry before paying.';
@@ -227,8 +279,7 @@ function getPaymentIssue(state){
   if(!quoteIsCurrent(state)) return 'Updating your total. Please wait before paying.';
   if(hasUnappliedCode()) return 'Apply the discount code, or remove it, before paying.';
   if(!state.shipping.selected) return 'Please choose shipping or pickup before paying.';
-  if(currentQuote.total<=0) return 'This cart cannot be paid with PayPal. Please contact HS Nutrition.';
-  if(paymentError) return paymentError;
+  if(currentQuote.total<=0) return 'This cart has no payable balance. Please contact HS Nutrition.';
   return '';
 }
 function clearCheckoutToken(){
@@ -240,7 +291,7 @@ function clearCheckoutToken(){
   paymentRequestSignature='';
 }
 function updateControls(state){
-  const locked=checkoutBusy || paymentNeedsSupport || paymentCompleted || !productsLoaded;
+  const locked=checkoutBusy || paymentNeedsSupport || paymentCompleted || !productsLoaded || !!(window.HSBankCheckout && window.HSBankCheckout.isLocked());
   couponInput.disabled=locked;
   document.getElementById('couponApply').disabled=locked || !normalizedCode(couponInput.value);
   document.getElementById('couponRemove').disabled=locked;
@@ -258,9 +309,10 @@ function updateControls(state){
   ['paypal-button-paypal','paypal-button-card'].forEach(function(id){
     document.getElementById(id).classList.toggle('hidden',!state.validRows.length || paymentCompleted);
   });
+  window.dispatchEvent(new CustomEvent('hs:checkout-state'));
 }
 function renderSummary(){
-  if(paymentCompleted) return;
+  if(paymentCompleted || (window.HSBankCheckout && window.HSBankCheckout.hasOrder())) return;
   const state=getCartState();
   const list=document.getElementById('cartList');
   if(!cart.length){
@@ -363,7 +415,7 @@ async function loadServerProducts(){
   productsLoaded=true;
 }
 async function refreshQuote(){
-  if(paymentCompleted || paymentNeedsSupport) return;
+  if(paymentCompleted || paymentNeedsSupport || (window.HSBankCheckout && window.HSBankCheckout.isLocked())) return;
   const version=++quoteVersion;
   if(quoteController) quoteController.abort();
   quoteController=null;
@@ -597,8 +649,18 @@ async function bootCheckout(){
     renderSummary();
   }
 }
+document.getElementById('paypalSdk').addEventListener('load',function(){
+  if(paymentCompleted || paymentNeedsSupport) return;
+  paymentError='';
+  renderPaymentButtons().catch(function(error){
+    console.error('PayPal buttons could not load',error);
+    paymentError='PayPal could not load. You can place your order by bank transfer, or retry PayPal.';
+    renderSummary();
+  });
+});
 bootCheckout();
 </script>
+<script src="bank-transfer.js"></script>
 
 </body>
 </html>

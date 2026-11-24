@@ -1,0 +1,64 @@
+.payment-methods{border:0;padding:0;margin:26px 0 18px;text-align:left;min-width:0}
+.payment-methods legend{font-size:16px;font-weight:700;margin-bottom:12px}
+.payment-method-option{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid #dedfe4;border-radius:14px;cursor:pointer;margin-top:10px;background:#fff;transition:border-color .15s,background .15s}
+.payment-method-option:has(input:checked){border-color:var(--orange);background:#fff7f3;box-shadow:0 0 0 1px var(--orange)}
+.payment-method-option input{width:18px;height:18px;flex:none;accent-color:var(--orange)}
+.payment-method-option strong{display:block;font-size:14px}
+.payment-method-option small{display:block;font-size:12px;font-weight:400;color:#64646b;line-height:1.6;margin-top:3px}
+.payment-methods:disabled .payment-method-option{cursor:default}
+.bank-section{text-align:left;padding-top:12px}
+.bank-eyebrow{font-size:10px;font-weight:700;letter-spacing:.16em;color:#a92a00;margin-bottom:8px}
+.bank-section h2{font-size:22px;line-height:1.35;letter-spacing:-.03em;margin:0 0 10px;color:#183e32}
+.bank-intro{font-size:13px;line-height:1.7;color:#61636b;margin-bottom:22px}
+.bank-fields,.bank-address{min-width:0;border:0;padding:0;margin:0}
+.bank-fields{display:grid;gap:15px}
+.bank-field label{display:block;font-size:12px;font-weight:600;margin-bottom:6px}
+.bank-field label span{color:#72747b;font-weight:400}
+.bank-field input{width:100%;min-width:0;border:1px solid #cfd2d7;background:white;border-radius:10px;padding:12px;font-size:14px;color:#222}
+.bank-field input:focus-visible,.bank-section button:focus-visible,.payment-method-option input:focus-visible{outline:3px solid #ffb698;outline-offset:3px}
+.bank-field input:disabled{background:#f6f7f8;color:#64666c}
+.bank-field small{display:block;margin-top:5px;font-size:10px;color:#72747b;line-height:1.5}
+.bank-address{display:grid;gap:15px;margin-top:6px}
+.bank-address legend{font-size:14px;font-weight:700;color:#183e32;margin-bottom:13px}
+.bank-field-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bank-primary,.bank-secondary,.bank-copy{border-radius:10px;padding:12px 16px;font:600 13px 'Poppins',sans-serif;cursor:pointer}
+.bank-primary{display:block;width:100%;border:1px solid var(--orange);background:var(--orange);color:white;box-shadow:0 5px 14px rgba(255,60,0,.13)}
+.bank-primary:hover{background:#e53500;border-color:#e53500}
+.bank-primary:disabled,.bank-secondary:disabled,.bank-copy:disabled{opacity:.55;cursor:not-allowed}
+.bank-secondary,.bank-copy{border:1px solid #c9d6cf;background:#fff;color:#214c3a}
+.bank-secondary:hover,.bank-copy:hover{background:#f3f8f5}
+.bank-readiness,.bank-form-note,.bank-message{font-size:12px;line-height:1.7;margin:14px 0}
+.bank-readiness{color:#806146}
+.bank-readiness:empty,.bank-message:empty{display:none}
+.bank-form-note{color:#73757c;text-align:center;margin:10px 0 0}
+.bank-message{padding:12px 14px;border-radius:10px;background:#f2f7f3;color:#214c3a;overflow-wrap:anywhere}
+.bank-message.is-error{background:#fff1ed;color:#a52a19;border:1px solid #f4d0c5}
+.bank-order-top{padding:23px 22px 20px;background:#eff6f1;border:1px solid #d9e8dd;border-radius:16px 16px 0 0}
+.bank-order-top h2{font-size:25px;margin-bottom:7px}
+.bank-order-top .bank-intro{margin:0;color:#4d6657}
+.bank-order-label{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:#365b46;letter-spacing:.04em;padding:5px 9px;background:#fff;border:1px solid #d4e2d7;border-radius:99px;margin-bottom:15px}
+.bank-order-label::before{content:'';width:6px;height:6px;background:#d68b31;border-radius:50%}
+.bank-order-card{border:1px solid #d9e8dd;border-top:0;border-radius:0 0 16px 16px;padding:22px;background:#fff}
+.bank-reference-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#627168}
+.bank-reference{display:block;width:100%;border:0;padding:4px 0 7px;background:transparent;color:#173e2d;font:700 30px 'Poppins',sans-serif;letter-spacing:.09em;min-width:0}
+.bank-reference:focus-visible{outline:2px solid #9bbb9f;outline-offset:3px;border-radius:4px}
+.bank-reference-warning{margin:14px 0 22px;padding:13px 14px;background:#fff7ed;border-left:3px solid var(--orange);border-radius:0 8px 8px 0;color:#75411e;font-size:12px;line-height:1.8}
+.bank-reference-warning strong{display:block;color:#a8340c;font-size:11px;letter-spacing:.025em;margin-bottom:3px}
+.bank-details{margin:0}
+.bank-details>div{padding:13px 0;border-top:1px solid #e9eeeb}
+.bank-details dt{font-size:11px;color:#78817a;margin-bottom:4px}
+.bank-details dd{font-size:14px;font-weight:600;color:#263c2e;margin:0;overflow-wrap:anywhere}
+.bank-details .bank-amount{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 0 17px;border:0}
+.bank-details .bank-amount dt{font-size:13px;color:#4d6657;margin:0}
+.bank-details .bank-amount dd{font-size:25px;letter-spacing:-.03em;color:#173e2d}
+.bank-iban-row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.bank-iban{border:0;padding:0;min-width:0;width:100%;background:transparent;font:600 13px 'Poppins',sans-serif;color:#263c2e}
+.bank-copy{padding:8px 10px;font-size:11px;flex:none}
+.bank-order-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:20px 0}
+.bank-order-actions .bank-secondary{font-size:11px;padding:11px 7px}
+.bank-verification-note{color:#717a73;font-size:11px;line-height:1.8;margin:15px 0 0}
+.bank-thanks{margin:0;padding:0 22px 20px;background:#eff6f1;border-right:1px solid #d9e8dd;border-left:1px solid #d9e8dd}
+.bank-thanks h3{font-size:17px;line-height:1.6;color:#173e2d;margin-bottom:7px;letter-spacing:-.02em}
+.bank-thanks p{font-size:12px;line-height:1.8;color:#52695a}
+.bank-back-link{display:block;text-align:center;font-size:12px;color:#326146;margin-top:19px;text-underline-offset:3px}
+@media(max-width:460px){.bank-field-pair{grid-template-columns:1fr}.bank-order-top,.bank-order-card{padding:19px 15px}.bank-thanks{padding:0 15px 18px}.bank-reference{font-size:24px;letter-spacing:.065em}.bank-order-top h2{font-size:23px}.bank-details .bank-amount dd{font-size:22px}.bank-iban{font-size:11px}.bank-copy{padding:8px;font-size:10px}.payment-method-option{padding:13px}.bank-section h2{font-size:21px}}
